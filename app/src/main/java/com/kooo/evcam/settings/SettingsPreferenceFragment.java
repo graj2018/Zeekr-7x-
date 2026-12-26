@@ -2328,6 +2328,7 @@ public class SettingsPreferenceFragment extends PreferenceFragmentCompat {
         show("pref_drive_sound_rpm", sound);
         show("pref_drive_sound_gearbox", sound && com.kooo.evcam.sound.DriveSound.styleChoosesGearbox(style));
         show("pref_drive_sound_standard", sound);
+        show("pref_regen_level", sound);
         show("pref_drive_sound_volume", sound);
         show("pref_drive_sound_output", sound);
 
