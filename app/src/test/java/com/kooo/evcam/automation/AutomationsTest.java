@@ -678,6 +678,11 @@ public class AutomationsTest {
             public Boolean inPlace(String id) {
                 return null;
             }
+
+            @Override
+            public Boolean rearRightBeltBuckled() {
+                return null;
+            }
         };
         w.minute = 23 * 60;
         assertTrue(night.holds(facts));
