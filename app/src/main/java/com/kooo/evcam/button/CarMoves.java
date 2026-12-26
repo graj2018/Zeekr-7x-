@@ -596,7 +596,7 @@ public final class CarMoves {
         }
     }
 
-    static void setRegenLevel(Context app, int targetLevel) {
+    public static void setRegenLevel(Context app, int targetLevel) {
         if (app == null || targetLevel < 0 || targetLevel > 3) { android.util.Log.w("CarMoves", "Ignoring invalid regen target: " + targetLevel); return; }
         Context appCtx = app.getApplicationContext();
         handler().post(() -> {
