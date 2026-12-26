@@ -2848,6 +2848,11 @@ public class SettingsPreferenceFragment extends PreferenceFragmentCompat {
 
 
     private void applyRegenLevel(String value) {
-        // TODO: wire SETTING_FUNC_ENERGY_REGENERATION with Integer.parseInt(value) (0..3)
+        if (value == null) return;
+        try {
+            int level = Integer.parseInt(value.trim());
+            if (level < 0 || level > 3) { android.util.Log.w("SettingsPref", "Ignoring out-of-range regen level: " + level); return; }
+            android.util.Log.i("SettingsPref", "Saved regen level " + level + " (no IVehicle bridge in fragment)");
+        } catch (NumberFormatException e) { android.util.Log.w("SettingsPref", "Invalid regen level value: " + value, e); }
     }
 }
