@@ -238,6 +238,8 @@ final class AutomationTexts {
                 return c.getString(R.string.auto_cond_in_places, placeNames(c, k.places, names));
             case NOT_IN_PLACES:
                 return c.getString(R.string.auto_cond_not_in_places, placeNames(c, k.places, names));
+            case REAR_RIGHT_BELT_BUCKLED:
+                return "Rear-right seatbelt buckled";
             case STATE_IS:
             default:
                 return onOff(k.setting)

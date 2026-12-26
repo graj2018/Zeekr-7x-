@@ -21,6 +21,7 @@ import com.kooo.evcam.button.CarMoves;
 import com.kooo.evcam.screen.ScreenState;
 import com.kooo.evcam.telemetry.Readings;
 import com.kooo.evcam.telemetry.Signal;
+import com.kooo.evcam.telemetry.Signal;
 import com.kooo.evcam.telemetry.Telemetry;
 
 import java.util.ArrayList;
@@ -320,7 +321,7 @@ public final class Automations {
             forgetPlaces();
         }
         placesWanted = places;
-        wantReadings(needsBattery(rules) || places);
+        wantReadings(needsBattery(rules) || needsRearRightBelt(rules) || places);
         Set<Setting> wanted = watched(rules);
         watches.keySet().retainAll(wanted);
         if (wanted.isEmpty() || world.userExited() || !world.linkConnected() || !RunRules.powered(world.ignition())) {
@@ -415,6 +416,16 @@ public final class Automations {
                 }
             });
         }
+    }
+
+    private static boolean needsRearRightBelt(List<Rule> rules) {
+        for (Rule r : rules) {
+            if (!r.enabled) continue;
+            for (Condition c : r.conditions) {
+                if (c.kind == Condition.Kind.REAR_RIGHT_BELT_BUCKLED) return true;
+            }
+        }
+        return false;
     }
 
     private static boolean needsBattery(List<Rule> rules) {
@@ -645,6 +656,11 @@ public final class Automations {
 
     private static final int UNKNOWN = -1;
 
+    private Boolean rearRightBeltBuckled() {
+        Readings r = Telemetry.get().readings();
+        return r == null ? null : r.bool(Signal.BELT_REAR_RIGHT);
+    }
+
     /** 条件判一次：都成立 0，第几条不成立（从 1 起），要的读数读不到 {@link #UNKNOWN}。 */
     private int failedCondition(Rule rule) {
         Condition.Facts facts = new Condition.Facts() {
@@ -677,6 +693,11 @@ public final class Automations {
             @Override
             public Boolean inPlace(String id) {
                 return Automations.this.inPlace(id);
+            }
+
+            @Override
+            public Boolean rearRightBeltBuckled() {
+                return Automations.this.rearRightBeltBuckled();
             }
         };
         boolean unknown = false;

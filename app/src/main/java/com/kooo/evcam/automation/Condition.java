@@ -34,7 +34,9 @@ public final class Condition {
         /** 在这几个地点里的一个（{@link #places}）。 */
         IN_PLACES,
         /** 不在这几个地点里的任何一个。 */
-        NOT_IN_PLACES
+        NOT_IN_PLACES,
+        /** 右后座安全带已系紧（车辆状态条件）。 */
+        REAR_RIGHT_BELT_BUCKLED
     }
 
     public final Kind kind;
@@ -112,6 +114,11 @@ public final class Condition {
         return ids == null ? null : new Condition(Kind.NOT_IN_PLACES, null, 0, null, null, 0, 0, 0, ids);
     }
 
+    /** 右后座安全带已系紧。 */
+    public static Condition rearRightBeltBuckled() {
+        return new Condition(Kind.REAR_RIGHT_BELT_BUCKLED, null, 0, null, null, 0, 0, 0);
+    }
+
     private static List<String> ids(List<String> places) {
         if (places == null) {
             return null;
@@ -152,6 +159,9 @@ public final class Condition {
 
         /** 在不在这个地点：在 TRUE、不在 FALSE、判不清 null。没有这个地点（删了）是 FALSE。 */
         Boolean inPlace(String id);
+
+        /** 右后座安全带是否已系紧；读不到或不支持返回 null。 */
+        Boolean rearRightBeltBuckled();
     }
 
     /** 判一次：成立 TRUE，不成立 FALSE，要的读数读不到 null（再等等）。 */
@@ -190,6 +200,8 @@ public final class Condition {
                 }
                 return unsure ? null : kind == Kind.NOT_IN_PLACES;
             }
+            case REAR_RIGHT_BELT_BUCKLED:
+                return facts.rearRightBeltBuckled();
             default:
                 return (days & (1 << facts.weekday())) != 0;
         }
@@ -222,6 +234,8 @@ public final class Condition {
                 return "in " + String.join("|", places);
             case NOT_IN_PLACES:
                 return "not in " + String.join("|", places);
+            case REAR_RIGHT_BELT_BUCKLED:
+                return "belt_rear_right=buckled";
             default:
                 return "days=" + Integer.toBinaryString(days);
         }

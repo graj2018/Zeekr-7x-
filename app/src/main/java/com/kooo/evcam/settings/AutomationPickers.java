@@ -253,6 +253,8 @@ final class AutomationPickers {
                 return 3;
             case WEEKDAYS:
                 return 4;
+            case REAR_RIGHT_BELT_BUCKLED:
+                return 5;
             default:
                 return 5;
         }

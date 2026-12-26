@@ -181,6 +181,8 @@ public final class RuleStore {
                 return o.put("kind", "in_places").put("places", new JSONArray(c.places));
             case NOT_IN_PLACES:
                 return o.put("kind", "not_in_places").put("places", new JSONArray(c.places));
+            case REAR_RIGHT_BELT_BUCKLED:
+                return o.put("kind", "rear_right_belt_buckled");
             default:
                 return o.put("kind", "weekdays").put("days", c.days);
         }
@@ -193,6 +195,8 @@ public final class RuleStore {
         switch (o.optString("kind")) {
             case "gear_is":
                 return Condition.gearIs(o.optString("gear"));
+            case "rear_right_belt_buckled":
+                return Condition.rearRightBeltBuckled();
             case "battery_at_least":
                 return o.has("n") ? Condition.batteryAtLeast(o.optInt("n", -1)) : null;
             case "battery_below":

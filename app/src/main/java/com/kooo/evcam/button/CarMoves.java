@@ -1433,6 +1433,20 @@ public final class CarMoves {
         }
     }
 
+    static void syncRearClimateToDriverTemp(Car c) {
+        openClimate(c, c.zone(CarNames.ROW_2));
+        Integer tempId = c.function(TEMP_FIELD, "IHvac");
+        if (tempId == null) {
+            return;
+        }
+        Float driverTemp = c.access.readFloat(tempId, c.zone(CarNames.DRIVER));
+        if (driverTemp == null || Float.isNaN(driverTemp)) {
+            return;
+        }
+        float clamped = Math.max(TEMP_MIN, Math.min(TEMP_MAX, Math.round(driverTemp * 2f) / 2f));
+        c.access.writeFloat(tempId, c.zone(CarNames.ROW_2), clamped);
+    }
+
     // ================================================================= 纯函数
 
     static float nextTemperature(float now, int steps) {

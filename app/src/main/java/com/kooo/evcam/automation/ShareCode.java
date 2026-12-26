@@ -238,6 +238,8 @@ public final class ShareCode {
             case TIME_BETWEEN:
                 return "T" + digits(c.from / 60, 2) + digits(c.from % 60, 2) + digits(c.to / 60, 2)
                         + digits(c.to % 60, 2);
+            case REAR_RIGHT_BELT_BUCKLED:
+                return "R";
             case WEEKDAYS: {
                 StringBuilder out = new StringBuilder("W");
                 for (int i = 0; i < 7; i++) {
@@ -523,6 +525,11 @@ public final class ShareCode {
         String letter = token[0];
         String d = token[1];
         switch (letter) {
+            case "R":
+                if (d.isEmpty()) {
+                    return Condition.rearRightBeltBuckled();
+                }
+                break;
             case "G":
                 if (d.length() == 1) {
                     return Condition.gearIs(gearOf(d));
