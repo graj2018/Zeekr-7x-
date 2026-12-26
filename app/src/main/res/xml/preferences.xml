@@ -422,9 +422,6 @@
                 android:title="@string/dev_drive_sound_standard_title"
                 android:summary="@string/dev_drive_sound_standard_summary" />
 
-                        <com.kooo.evcam.settings.SegmentedPreference
-                android:key="pref_regen_level"
-                android:title="@string/knob_fn_regen" />
 
 <com.kooo.evcam.settings.SegmentedPreference
                 android:key="pref_drive_sound_volume"
@@ -433,6 +430,9 @@
             <com.kooo.evcam.settings.SegmentedPreference
                 android:key="pref_drive_sound_output"
                 android:title="@string/dev_drive_sound_output_title" />
+            <com.kooo.evcam.settings.SegmentedPreference
+                android:key="pref_regen_level"
+                android:title="@string/knob_fn_regen" />
         </PreferenceCategory>
 
         <!-- 车外喇叭：礼让语音和车外播放的模拟声浪共用，所以单独一组、一直在（不跟着模拟声浪收起） -->
