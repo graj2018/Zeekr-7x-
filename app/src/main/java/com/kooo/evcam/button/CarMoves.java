@@ -596,6 +596,22 @@ public final class CarMoves {
         }
     }
 
+    static void setRegenLevel(Context app, int targetLevel) {
+        if (app == null || targetLevel < 0 || targetLevel > 3) { android.util.Log.w("CarMoves", "Ignoring invalid regen target: " + targetLevel); return; }
+        Context appCtx = app.getApplicationContext();
+        handler().post(() -> {
+            CarAccess access = Telemetry.get().carAccess();
+            Car car = access == null ? null : new Car(access, SYSTEM_NAMES, SystemClock::sleep, memory(appCtx), appCtx);
+            if (car == null) { android.util.Log.w("CarMoves", "setRegenLevel(" + targetLevel + "): CarAccess unavailable"); return; }
+            if (car.powerSaving()) { android.util.Log.w("CarMoves", "setRegenLevel(" + targetLevel + "): POWER_SAVING"); return; }
+            KnobDials.Positions pos = KnobTurn.REGEN.dial.positions(car, appCtx);
+            if (pos == null || pos.index < 0) { android.util.Log.w("CarMoves", "setRegenLevel(" + targetLevel + "): current regen index unavailable"); return; }
+            int delta = targetLevel - pos.index;
+            if (delta == 0) { android.util.Log.i("CarMoves", "setRegenLevel(" + targetLevel + "): already at target"); return; }
+            try { Result res = KnobTurn.REGEN.dial.turn(car, delta); android.util.Log.i("CarMoves", "setRegenLevel(" + targetLevel + ", from=" + pos.index + ", delta=" + delta + "): " + res); } catch (RuntimeException e) { android.util.Log.w("CarMoves", "setRegenLevel(" + targetLevel + ") failed", e); car.note("regen failed: " + e); }
+        });
+    }
+
     static void look(Context app, KnobDials.Dial dial, Consumer<KnobDials.Positions> seen) {
         Handler h = handler();
         Handler back = main;

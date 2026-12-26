@@ -2852,7 +2852,10 @@ public class SettingsPreferenceFragment extends PreferenceFragmentCompat {
         try {
             int level = Integer.parseInt(value.trim());
             if (level < 0 || level > 3) { android.util.Log.w("SettingsPref", "Ignoring out-of-range regen level: " + level); return; }
-            android.util.Log.i("SettingsPref", "Saved regen level " + level + " (no IVehicle bridge in fragment)");
+            android.util.Log.i("SettingsPref", "Applying regen level " + level + " via CarMoves");
+            if (getContext() != null) {
+                com.kooo.evcam.button.CarMoves.setRegenLevel(getContext().getApplicationContext(), level);
+            }
         } catch (NumberFormatException e) { android.util.Log.w("SettingsPref", "Invalid regen level value: " + value, e); }
     }
 }
